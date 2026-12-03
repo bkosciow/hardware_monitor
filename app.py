@@ -33,7 +33,7 @@ CPU_TEMP_HWMON = os.getenv("CPU_TEMP_HWMON", "coretemp")
 DISK_PATHS = [p.strip() for p in os.getenv("DISK_PATHS", "/").split(",") if p.strip()]
 
 # Semver: +0.1.0 per spec, +0.0.1 per mini spec or bug fix; ask before 1.0.0
-VERSION = "0.5.0"
+VERSION = "0.5.1"
 
 NVIDIA_QUERY = (
     "index,name,temperature.gpu,utilization.gpu,memory.total,memory.used,"
@@ -84,12 +84,15 @@ def read_nvidia_gpus():
         if len(row) < 8:
             continue
         idx, name, temp, util, mem_total, mem_used, p_draw, p_limit = row[:8]
+        # NVML >= 620 reports temperature.gpu as a decimal ("35.23") even with
+        # nounits, which _to_int() would reject; parse as float and round.
+        t = _to_float(temp)
         gpus.append(
             {
                 "vendor": "nvidia",
                 "index": _to_int(idx),
                 "name": name.strip(),
-                "temperature_c": _to_int(temp),
+                "temperature_c": round(t) if t is not None else None,
                 "utilization_pct": _to_int(util),
                 "vram_used_mib": _to_int(mem_used),
                 "vram_total_mib": _to_int(mem_total),
