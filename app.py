@@ -32,6 +32,9 @@ AMD_DRM_CARD = os.getenv("AMD_DRM_CARD", "")  # empty = auto-detect first AMD ca
 CPU_TEMP_HWMON = os.getenv("CPU_TEMP_HWMON", "coretemp")
 DISK_PATHS = [p.strip() for p in os.getenv("DISK_PATHS", "/").split(",") if p.strip()]
 
+# Semver: +0.1.0 per spec, +0.0.1 per mini spec or bug fix; ask before 1.0.0
+VERSION = "0.5.0"
+
 NVIDIA_QUERY = (
     "index,name,temperature.gpu,utilization.gpu,memory.total,memory.used,"
     "power.draw,power.limit"
@@ -384,6 +387,7 @@ def create_app(store):
         return {
             "status": "ok",
             "last_update": store.get()["timestamp"],
+            "version": VERSION,
         }
 
     return app

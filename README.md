@@ -5,9 +5,14 @@ NVIDIA RTX, AMD Radeon, AMD CPU, RAM and free disk space.
 
 - `GET /` — mobile-first dashboard for a phone (see [Dashboard](#dashboard))
 - `GET /stats` — latest snapshot as JSON (refreshed in the background every `REFRESH_INTERVAL_SECONDS`)
-- `GET /health` — liveness + last update time
+- `GET /health` — liveness, last update time, and app version
 
 Listens on all interfaces, port 5555 by default. Configuration lives in `.env`.
+
+## Versioning
+
+The app version is a single constant in `app.py` (`VERSION`), returned by `GET /health`.
+Bump it by `+0.1.0` for a spec, `+0.0.1` for a mini spec or bug fix; a jump to `1.0.0` needs a green light first.
 
 ## Dashboard
 
